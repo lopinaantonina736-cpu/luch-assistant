@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f5e9" />
+  <meta name="description" content="ЛУЧ — понятный навигатор и информационный помощник на протяжении лучевой терапии." />
+  <link rel="manifest" href="/static/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,600;1,7..72,500&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <title>ЛУЧ — рядом на каждом этапе</title>
+  <link rel="stylesheet" href="/static/styles.css?v=1.9.0-botanical" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand-lockup" href="#home" aria-label="ЛУЧ — на главную" data-go="home">
+        <span class="brand-mark"><span>✦</span></span>
+        <span><span class="brand-name">ЛУЧ</span><span class="brand-tagline">рядом на каждом этапе</span></span>
+      </a>
+      <div class="workspace-nav">
+      <h2 class="sidebar-label">Ваше пространство</h2>
+      <button class="nav-item low-vision-toggle" id="toggleLowVision" type="button" aria-pressed="false"><span class="nav-icon" aria-hidden="true">◐</span><span>Тема для слабовидящих</span></button>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <button class="nav-item active" data-page="home" aria-current="page"><span class="nav-icon">⌂</span><span>Мой день</span></button>
+        <button class="nav-item" data-page="assistant"><span class="nav-icon">✧</span><span>Спросить ЛУЧ</span></button>
+        <button class="nav-item" data-page="route"><span class="nav-icon">◎</span><span>Мой маршрут</span></button>
+        <button class="nav-item" data-page="diary"><span class="nav-icon">♡</span><span>Самочувствие</span></button>
+        <button class="nav-item" data-page="doctor"><span class="nav-icon">▤</span><span>К врачу</span></button>
+        <button class="nav-item" data-page="support"><span class="nav-icon">♡</span><span>Круг поддержки</span><span class="nav-count" id="supportCount">0</span></button>
+        <button class="nav-item" data-page="library"><span class="nav-icon">▣</span><span>Библиотека</span></button>
+      </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <span class="help-spark">✦</span>
+          <strong>Нужна поддержка?</strong>
+          <p>Можно задать вопрос, сделать паузу или подготовить разговор с врачом.</p>
+          <button class="text-action" data-go="assistant">Я рядом — поговорим ↗</button>
+        </div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Настройки и приватность</span></button>
+        <div class="sidebar-foot">Демо-профиль · Решения — вместе с врачом</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Меню" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="crumb"><span>ЛУЧ</span><i>/</i><b id="crumbTitle">Мой день</b></div>
+        <div class="top-actions">
+          <div class="today-date" id="todayDate"></div>
+          <button class="global-search-trigger" id="globalSearchButton" type="button" aria-label="Поиск" title="Быстрый поиск (Ctrl+K)"><span>⌕</span> <b>Поиск</b><kbd>Ctrl K</kbd></button>
+          <button class="avatar" id="profileShortcut" title="Профиль" aria-label="Открыть профиль">М</button>
+        </div>
+      </header>
+
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <div class="welcome-hero">
+          <div class="hero-copy">
+            <h1>Здравствуйте, <span id="welcomeName">Мария</span>.<br><em>Всё по шагам.</em></h1>
+            <p>Вопросы к врачу, даты визитов и заметки о самочувствии в одном месте.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary hero-primary" data-go="assistant">Задать вопрос <span>→</span></button>
+              <button class="btn btn-outline hero-secondary" data-go="route">Мой маршрут</button>
+            </div>
+          </div>
+          <div class="hero-art home-photo" aria-hidden="true"><img src="/static/lotus-pond.webp" alt="" width="1600" height="900" fetchpriority="high" /></div>
+        </div>
+
+        <div class="section-heading home-heading">
+          <div><div class="eyebrow">СЕГОДНЯ</div><h2>Ваш спокойный план на день</h2></div>
+          <span class="soft-note" id="homeTodayLabel">Один шаг за раз</span>
+        </div>
+        <div class="home-overview">
+          <article class="card focus-card">
+            <div class="card-topline"><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 52 52"><rect x="11" y="9" width="31" height="39" rx="5"/><path d="M19 9V5h15v4M18 22h17M18 30h12M18 38h9"/><path d="m31 35 3 3 6-7"/></svg></span></div>
+            <h3 id="focusTitle">Подготовить вопросы к первой встрече</h3>
+            <p id="focusText">Запишите всё, что хочется уточнить у радиотерапевта. Не нужно запоминать всё заранее.</p>
+            <button class="btn btn-soft-purple" id="focusAction" data-go="doctor">Открыть список вопросов <span>→</span></button>
+          </article>
+          <article class="card next-card">
+            <div class="card-topline"><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 52 52"><rect x="7" y="10" width="38" height="37" rx="6"/><path d="M7 20h38M17 5v10M35 5v10M16 28h3M25 28h3M34 28h3M16 36h3M25 36h3M34 36h3"/></svg></span></div>
+            <h3 id="nextEventTitle">Предстоящих событий нет</h3>
+            <p id="nextEventText">Добавьте дату, которую сообщила клиника.</p>
+            <div class="event-countdown" id="nextEventCountdown"></div>
+            <button class="card-link" data-go="route">Открыть календарь <b>→</b></button>
+          </article>
+          <article class="card wellbeing-card">
+            <div class="card-topline"><span class="home-card-icon" aria-hidden="true"><svg viewBox="0 0 58 52"><path d="M29 45C18 40 8 31 8 22c0-6 4-10 10-10 6 0 10 5 11 11 1-6 5-11 11-11 6 0 10 4 10 10 0 9-10 18-21 23Z"/><path d="M29 45V23M29 32c-7-8-12-10-17-10M29 28c6-8 12-10 18-10"/></svg></span></div>
+            <h3>Как вы сейчас?</h3>
+            <p>Одно нажатие — уже полезная отметка. Можно добавить подробности позже.</p>
+            <div class="pulse-options" id="homePulse">
+              <button type="button" data-pulse="Хорошо" aria-label="Хорошо"><span>☺</span><small>Хорошо</small></button>
+              <button type="button" data-pulse="Спокойно" aria-label="Спокойно"><span>☻</span><small>Спокойно</small></button>
+              <button type="button" data-pulse="Тревожно" aria-label="Тревожно"><span>◡</span><small>Тревожно</small></button>
+              <button type="button" data-pulse="Тяжело" aria-label="Тяжело"><span>☹</span><small>Тяжело</small></button>
+            </div>
+            <small class="pulse-feedback" id="pulseFeedback">Выберите то, что ближе сейчас.</small>
+          </article>
+        </div>
+
+        <details class="home-more">
+          <summary>Показать остальные возможности <span>＋</span></summary>
+        <div class="section-heading"><div><div class="eyebrow">БЫСТРЫЙ ДОСТУП</div><h2>Что вам сейчас нужно?</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card quick-purple" data-go="assistant"><span class="quick-icon">✧</span><span class="quick-title">Объяснить простыми словами</span><small>Термины, процедуры, вопросы</small><b>↗</b></button>
+          <button class="quick-card quick-coral" data-go="doctor"><span class="quick-icon">✎</span><span class="quick-title">Подготовиться к врачу</span><small>Вопросы, заметки, сводка</small><b>↗</b></button>
+          <button class="quick-card quick-blue" data-go="library"><span class="quick-icon">▤</span><span class="quick-title">Найти проверенную информацию</span><small>Библиотека НМИЦ и NCI</small><b>↗</b></button>
+          <button class="quick-card quick-yellow" data-go="diary"><span class="quick-icon">♡</span><span class="quick-title">Отметить самочувствие</span><small>Личная история наблюдений</small><b>↗</b></button>
+        </div>
+
+        <div class="home-bottom-grid">
+          <article class="card progress-card">
+            <div class="card-topline"><span class="pill pill-lilac">ВАШ МАРШРУТ</span><span class="card-emoji">🌱</span></div>
+            <h3 id="homeStageTitle">Подготовка к лечению</h3>
+            <p id="homeStageText">Собираем информацию и готовимся к первым шагам.</p>
+            <div class="stage-track"><span class="track-done" id="stageTrackDone"></span></div>
+            <div class="stage-steps"><span>Подготовка</span><span>Лечение</span><span>Восстановление</span></div>
+            <button class="card-link" data-go="route">Посмотреть весь маршрут <b>→</b></button>
+          </article>
+          <article class="card gentle-card">
+            <div class="gentle-art">☁️</div>
+            <div><span class="eyebrow">НЕБОЛЬШАЯ ПОДДЕРЖКА</span><h3 id="dailyQuote">Необязательно знать всё сразу.</h3><p>Можно задавать вопросы, уточнять и идти шаг за шагом. Сегодня достаточно одного небольшого действия.</p><button class="text-action" id="openGrounding">Сделать короткую паузу ↗</button></div>
+          </article>
+        </div>
+
+        <div class="section-heading home-extra-heading"><div><div class="eyebrow">ВАШ ЦЕНТР ЗАБОТЫ</div><h2>Всё важное — в одном месте</h2></div><button class="btn btn-outline" id="homeQuickAddEvent">＋ Добавить событие</button></div>
+        <div class="home-feature-grid">
+          <article class="card home-feature-card feature-week">
+            <div class="feature-card-head"><div><span class="feature-kicker">БЛИЖАЙШИЕ СОБЫТИЯ</span><h3>Ваш календарь</h3></div><span class="feature-icon violet">◷</span></div>
+            <div id="homeEventPreview" class="home-event-preview"><div class="mini-empty">Добавьте дату из расписания клиники — она появится здесь.</div></div>
+            <button class="feature-link" data-go="route">Открыть весь календарь <b>↗</b></button>
+          </article>
+          <article class="card home-feature-card feature-questions">
+            <div class="feature-card-head"><div><span class="feature-kicker">К СЛЕДУЮЩЕМУ ПРИЁМУ</span><h3>Что спросить у врача</h3></div><span class="feature-icon coral">✎</span></div>
+            <div id="homeQuestionsPreview" class="home-questions-preview"><div class="mini-empty">Сохраняйте вопросы по мере появления — не нужно держать их в голове.</div></div>
+            <button class="feature-link" data-go="doctor">Подготовить разговор <b>↗</b></button>
+          </article>
+          <article class="card home-feature-card feature-support">
+            <div class="feature-card-head"><div><span class="feature-kicker">ЛЮДИ РЯДОМ</span><h3>Ваш круг поддержки</h3></div><span class="feature-icon mint">♡</span></div>
+            <p class="feature-description">Контакты людей, которым можно написать или позвонить, и короткие просьбы о бытовой помощи.</p>
+            <div class="support-avatars" id="homeSupportAvatars"><span>+</span><span>Добавьте близких</span></div>
+            <button class="feature-link" data-go="support">Настроить круг поддержки <b>↗</b></button>
+          </article>
+          <article class="card home-feature-card feature-reminders">
+            <div class="feature-card-head"><div><span class="feature-kicker">НИЧЕГО НЕ ЗАБЫТЬ</span><h3>Напоминания</h3></div><span class="feature-icon amber">✦</span></div>
+            <p class="feature-description" id="reminderStatusText">Включите уведомления браузера, чтобы видеть напоминание о ближайшем событии, когда приложение открыто.</p>
+            <button class="btn btn-reminder" id="toggleReminders">Включить напоминания</button>
+            <small class="feature-footnote">Работа зависит от разрешений браузера. Это не замена напоминаниям клиники.</small>
+          </article>
+        </div>
+
+        <div class="source-strip"><span class="source-strip-icon">📚</span><div><b>Медицинская основа — рекомендации НМИЦ радиологии</b><small>У каждого материала есть раздел первоисточника. Это справочная информация, а не персональное назначение.</small></div><a href="https://new.nmicr.ru/pacientam/rekomendacii/luchevaja-terapija/" target="_blank" rel="noreferrer">Первоисточник ↗</a></div>
+        </details>
+      </section>
+
+      <!-- ASSISTANT -->
+      <section class="page" id="page-assistant">
+          <div class="chat-main card">
+            <div class="chat-header" id="chatHeader">
+              <span class="bot-avatar" aria-hidden="true">✦</span>
+              <div class="chat-heading-copy"><h1>Спросить ЛУЧ</h1><small id="chatModeLabel" role="status">Подключаюсь…</small></div>
+              <div class="chat-header-actions">
+                <button type="button" id="groundingButton" class="btn pause-button">Упражнения</button>
+                <details class="chat-settings" id="chatSettings">
+                  <summary aria-label="Настройки чата" title="Настройки чата">···</summary>
+                  <div class="chat-settings-panel">
+                    <label class="chat-detail-control" for="chatDetailLevel"><span>Подробность</span><select id="chatDetailLevel" aria-label="Подробность ответа"><option value="brief">Кратко</option><option value="normal" selected>Обычно</option><option value="detailed">Подробно</option></select></label>
+                    <div class="clinic-call-area" data-clinic-contact><small hidden></small><a class="clinic-call-link" hidden>Позвонить в клинику</a><button type="button" class="quiet-tool" data-edit-clinic>Добавить телефон клиники</button></div>
+                    <button class="clear-chat" type="button" id="clearChat">Очистить историю</button>
+                  </div>
+                </details>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="История диалога" tabindex="0"></div>
+            <div class="chat-dock">
+            <div class="suggestions" id="chatSuggestions">
+              <button class="suggestion-chip" data-prompt="Что такое топометрия и как к ней подготовиться?">Что такое топометрия?</button>
+              <button class="suggestion-chip" data-prompt="Как проходит сеанс дистанционной лучевой терапии?">Как проходит сеанс?</button>
+              <button class="suggestion-chip" data-prompt="Что важно знать об уходе за кожей во время лучевой терапии?">Уход за кожей</button>
+              <button class="suggestion-chip" data-prompt="Я тревожусь перед лечением. Можешь поддержать меня?">Мне тревожно</button>
+              <button class="suggestion-chip" data-prompt="Мне хочется просто выговориться.">Хочу выговориться</button>
+              <button class="suggestion-chip" data-prompt="Почему во время лечения может появляться усталость и сонливость?">Усталость и сонливость</button>
+            </div>
+            <form class="chat-composer" id="chatForm">
+              <textarea id="chatInput" rows="1" placeholder="Напишите свой вопрос или опишите, что вас беспокоит…" maxlength="4000" aria-label="Ваш вопрос"></textarea>
+              <div class="composer-tools">
+                <button type="button" class="tool-button" id="voiceInputButton" title="Надиктовать вопрос" aria-label="Надиктовать вопрос">
+                  <span class="voice-icon" aria-hidden="true"><span class="voice-icon-stand"></span></span>
+                </button>
+                <button type="submit" class="send-button" id="sendButton" aria-label="Отправить">↑</button>
+              </div>
+            </form>
+            <p class="chat-privacy">Пишите без личных данных. При подключении внешней модели текст чата передаётся её провайдеру.</p>
+            </div>
+          </div>
+      </section>
+
+      <!-- ROUTE -->
+      <section class="page" id="page-route">
+        <div class="page-intro"><div><div class="eyebrow">ШАГ ЗА ШАГОМ</div><h1>Мой маршрут <span class="heading-spark">✦</span></h1><p>Личная карта этапов и календарь. Здесь только ваши заметки и даты, которые сообщила клиника.</p></div><button type="button" class="btn btn-primary" id="addEventButton">＋ Добавить событие</button></div>
+        <div class="route-banner"><div><span class="pill pill-white">ВАШ ТЕКУЩИЙ ЭТАП</span><h2 id="routeStageHeading">Подготовка к лечению</h2><p id="routeStageDescription">Узнайте, что будет происходить, и соберите вопросы для медицинской команды.</p><button class="btn btn-glass" id="changeStageButton">Изменить этап</button></div><div class="route-bloom">✧</div></div>
+        <div class="section-heading"><div><div class="eyebrow">ПУТЬ ЛЕЧЕНИЯ</div><h2>Три больших этапа</h2></div></div>
+        <div class="journey-grid" id="journeyGrid">
+          <article class="journey-card journey-prep"><div class="journey-number">01</div><div class="journey-illustration">🧭</div><span class="pill pill-lilac">ПОДГОТОВКА</span><h3>Разобраться и подготовиться</h3><p>Консультация, обследования, топометрия и индивидуальное планирование.</p><ul><li>Собрать историю болезни и список лекарств</li><li>Обсудить план и возможные реакции</li><li>Уточнить правила подготовки</li></ul></article>
+          <article class="journey-card journey-treatment"><div class="journey-number">02</div><div class="journey-illustration">☀️</div><span class="pill pill-peach">ЛЕЧЕНИЕ</span><h3>Проходить курс вместе с командой</h3><p>Посещение назначенных сеансов, наблюдение за самочувствием и связь с врачом.</p><ul><li>Сверяться с графиком клиники</li><li>Отмечать самочувствие</li><li>Сообщать о новых жалобах</li></ul></article>
+          <article class="journey-card journey-recovery"><div class="journey-number">03</div><div class="journey-illustration">🌿</div><span class="pill pill-mint">ВОССТАНОВЛЕНИЕ</span><h3>Продолжать наблюдение</h3><p>Контрольные визиты, оценка последствий лечения и возвращение к привычной жизни.</p><ul><li>Сохранить назначения и даты контроля</li><li>Сообщать о незапланированных изменениях</li><li>Обсуждать нагрузки и режим с врачом</li></ul></article>
+        </div>
+        <div class="section-heading checklist-heading"><div><div class="eyebrow">ВАШИ МАЛЕНЬКИЕ ШАГИ</div><h2 id="routeTasksTitle">Что можно подготовить сейчас</h2></div><span class="soft-note" id="routeTaskProgress">0 из 3 выполнено</span></div>
+        <div class="card route-tasks-card"><div id="routeTasks" class="route-tasks"></div><div class="route-task-foot">Это организационные подсказки, а не назначения. Выполняйте только то, что относится к вашему плану лечения.</div></div>
+        <div class="section-heading calendar-heading"><div><div class="eyebrow">ВАШИ ДАТЫ</div><h2>Календарь событий</h2></div><div class="calendar-actions"><span class="local-only">Хранится на этом устройстве</span><button class="btn btn-outline btn-small" id="downloadCalendar">⇩ Скачать .ics</button></div></div>
+        <div class="calendar-workspace">
+          <section class="card calendar-month" aria-labelledby="calendarMonthTitle">
+            <div class="calendar-month-header">
+              <button type="button" class="calendar-month-button" data-month-shift="-1" aria-label="Предыдущий месяц">‹</button>
+              <h3 id="calendarMonthTitle" aria-live="polite"></h3>
+              <button type="button" class="calendar-month-button" data-month-shift="1" aria-label="Следующий месяц">›</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+            <div class="calendar-days" id="calendarDays"></div>
+            <p class="calendar-key"><span aria-hidden="true"></span> Есть событие</p>
+          </section>
+          <section class="card calendar-editor" id="calendarEditor" aria-labelledby="calendarEditorTitle">
+            <h3 id="calendarEditorTitle">Добавить событие</h3>
+            <form id="eventForm">
+              <div class="field-group field-wide"><label for="eventTitle">Название события</label><input id="eventTitle" name="title" type="text" required maxlength="100" placeholder="Например: консультация" /></div>
+              <div class="field-group"><label for="eventDate">Дата</label><input id="eventDate" name="date" type="date" required /></div>
+              <div class="field-group"><label for="eventTime">Время <span class="optional">необязательно</span></label><input id="eventTime" name="time" type="time" /></div>
+              <div class="field-group field-wide"><label for="eventType">Тип события</label><select id="eventType" name="type"><option>Консультация</option><option>Топометрия / планирование</option><option>Сеанс лучевой терапии</option><option>Анализ / обследование</option><option>Контрольный визит</option><option>Другое</option></select></div>
+              <div class="field-group field-wide"><label for="eventNotes">Заметка <span class="optional">необязательно</span></label><input id="eventNotes" name="notes" type="text" maxlength="160" placeholder="Кабинет, что взять с собой…" /></div>
+              <div class="calendar-form-actions field-wide"><button type="submit" class="btn btn-primary">Сохранить событие</button><button type="button" class="btn btn-outline" id="eventCancel" hidden>Отменить правку</button></div>
+            </form>
+          </section>
+        </div>
+        <div class="card event-card"><div id="eventsList" class="events-list"><div class="empty-state"><div>🗓️</div><b>Пока нет событий</b><p>Добавьте консультацию, топометрию, сеанс или контрольный визит по расписанию вашей клиники.</p></div></div></div>
+      </section>
+
+      <!-- DIARY -->
+      <section class="page" id="page-diary">
+        <div class="page-intro"><div><div class="eyebrow">ВНИМАНИЕ К СЕБЕ</div><h1>Самочувствие <span class="heading-spark">✦</span></h1><p>Запишите то, что замечаете. Эти наблюдения помогут вам точнее рассказать о своём состоянии специалисту.</p></div><span class="pill pill-mint">ВАШИ ЗАМЕТКИ</span></div>
+        <div class="diary-layout">
+          <div class="card diary-form-card">
+            <div class="form-card-heading"><div class="large-icon green-icon">♡</div><div><h2>Как прошёл день?</h2><p>Заполните только то, чем хочется поделиться.</p></div></div>
+            <form id="diaryForm" class="diary-form">
+              <div class="field-row"><label for="diaryDate">Дата записи</label><input id="diaryDate" type="date" required /></div>
+              <div class="rating-field"><div><label for="painRange">Боль или дискомфорт</label><small id="painHint">0 — не отмечаю · 10 — очень сильно</small></div><div class="range-row"><input type="range" id="painRange" min="0" max="10" value="0" aria-describedby="painHint" /><output id="painValue" for="painRange">0</output></div></div>
+              <div class="rating-field"><div><label for="fatigueRange">Усталость</label><small id="fatigueHint">0 — не отмечаю · 10 — очень сильно</small></div><div class="range-row"><input type="range" id="fatigueRange" min="0" max="10" value="3" aria-describedby="fatigueHint" /><output id="fatigueValue" for="fatigueRange">3</output></div></div>
+              <div class="rating-field"><div><label for="sleepRange">Сон прошлой ночью</label><small>Количество часов — по вашему ощущению</small></div><div class="range-row"><input type="range" id="sleepRange" min="0" max="12" value="8" /><output id="sleepValue">8 ч</output></div></div>
+              <div class="field-group"><label>Настроение</label><div class="mood-options" id="moodOptions"><button type="button" class="mood-option selected" data-mood="Спокойно"><span>😊</span><small>Спокойно</small></button><button type="button" class="mood-option" data-mood="Нормально"><span>🙂</span><small>Нормально</small></button><button type="button" class="mood-option" data-mood="Тревожно"><span>😟</span><small>Тревожно</small></button><button type="button" class="mood-option" data-mood="Грустно"><span>😔</span><small>Грустно</small></button><button type="button" class="mood-option" data-mood="Тяжёлый день"><span>🥺</span><small>Тяжело</small></button></div></div>
+              <div class="field-group"><label>Что вы заметили?</label><div class="symptom-chips" id="symptomOptions"><button type="button" data-symptom="Покраснение кожи">Покраснение кожи</button><button type="button" data-symptom="Сухость или зуд кожи">Сухость / зуд кожи</button><button type="button" data-symptom="Сухость во рту">Сухость во рту</button><button type="button" data-symptom="Трудности с едой или питьём">Трудности с едой / питьём</button><button type="button" data-symptom="Изменение аппетита">Изменение аппетита</button><button type="button" data-symptom="Тошнота">Тошнота</button><button type="button" data-symptom="Нарушение сна">Нарушение сна</button><button type="button" data-symptom="Изменения стула или мочеиспускания">Изменения стула / мочеиспускания</button><button type="button" data-symptom="Новых жалоб нет">Новых жалоб нет</button></div><small class="field-hint">Это ваши наблюдения, а не медицинская оценка или степень побочного эффекта.</small></div>
+              <div class="field-group"><label for="diaryNote">Заметка для себя или врача <span class="optional">необязательно</span></label><textarea id="diaryNote" rows="4" placeholder="Например: когда заметили изменение, что хочется спросить у врача…"></textarea></div>
+              <div class="form-actions"><button type="submit" class="btn btn-primary">Сохранить запись <span>✓</span></button><span class="save-hint">Записи остаются в этом браузере.</span></div>
+            </form>
+          </div>
+          <aside class="diary-side">
+            <article class="card diary-tip"><div class="tip-emoji">🌼</div><h3>Здесь нет правильных оценок</h3><p>Отмечайте только то, что действительно чувствуете. Дневник нужен для ваших наблюдений и разговора со специалистом.</p></article>
+            <article class="card trend-card"><div class="history-title"><div><span class="eyebrow">НЕБОЛЬШАЯ ДИНАМИКА</span><h3>Последние отметки</h3></div><span class="history-count" id="diaryCount">0</span></div><div id="diaryTrend" class="diary-trend"><div class="mini-empty">После нескольких записей здесь появится простая история ваших отметок.</div></div><p class="trend-caption">График показывает только ваши субъективные записи. Он не оценивает течение болезни.</p></article>
+            <article class="card history-card"><div class="history-title"><div><span class="eyebrow">ВАША ИСТОРИЯ</span><h3>Записи дневника</h3></div></div><div id="diaryHistory" class="diary-history"><div class="mini-empty">Пока нет записей. Первая появится здесь.</div></div><div class="history-actions"><button class="subtle-link" id="exportDiary">Скачать TXT ↗</button><button class="subtle-link" id="sendDiaryToDoctor">Добавить наблюдения к вопросам врача ↗</button></div></article>
+            <div class="gentle-note"><span aria-hidden="true">💡</span><div>
+              <p>При новой или резко усилившейся жалобе не ждите следующей записи — свяжитесь с медицинским персоналом.</p>
+              <div class="clinic-call-area" data-clinic-contact><small hidden></small><a class="clinic-call-link" hidden>Позвонить в клинику</a><button type="button" class="quiet-tool" data-edit-clinic>Добавить телефон клиники</button></div>
+            </div></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- DOCTOR -->
+      <section class="page" id="page-doctor">
+        <div class="page-intro"><div><div class="eyebrow">ВАША ВСТРЕЧА С КОМАНДОЙ</div><h1>Подготовка к врачу <span class="heading-spark">✦</span></h1><p>Соберите важные сведения и не забудьте задать то, что волнует именно вас.</p></div><button class="btn btn-soft-purple" id="copyDoctorSummary">⧉ Скопировать сводку</button></div>
+        <div class="doctor-layout">
+          <div class="card checklist-card"><div class="form-card-heading"><div class="large-icon purple-icon">▤</div><div><h2>Что подготовить</h2><p>Отметьте то, что уже собрали. Список основан на рекомендациях НМИЦ к беседе с доктором.</p></div></div><div class="checklist" id="doctorChecklist"><label class="check-row"><input type="checkbox"/><span><b>История болезни</b><small>Предыдущие обследования и лечение</small></span><i>01</i></label><label class="check-row"><input type="checkbox"/><span><b>Сопутствующие заболевания</b><small>Важные состояния и ограничения</small></span><i>02</i></label><label class="check-row"><input type="checkbox"/><span><b>Список лекарств</b><small>Все препараты и дополнительные назначения</small></span><i>03</i></label><label class="check-row"><input type="checkbox"/><span><b>Аллергии и реакции</b><small>Что важно сообщить медицинской команде</small></span><i>04</i></label><label class="check-row"><input type="checkbox"/><span><b>Вес и особенности питания</b><small>Изменения веса за последнее время</small></span><i>05</i></label><label class="check-row"><input type="checkbox"/><span><b>Семейная история</b><small>Онкологические заболевания у близких родственников</small></span><i>06</i></label></div><div class="check-progress"><div><span id="checkProgressText">0 из 6 готово</span><b id="checkProgressPercent">0%</b></div><div class="progress-line"><span id="checkProgressBar"></span></div></div></div>
+          <div class="card questions-card"><div class="form-card-heading"><div class="large-icon orange-icon">✎</div><div><h2>Мои вопросы врачу</h2><p>Сохраните вопросы, чтобы не держать всё в памяти.</p></div></div><form id="questionForm" class="question-form"><input id="questionInput" type="text" placeholder="Например: как ухаживать за кожей?" maxlength="250"/><button type="submit" class="btn btn-primary">Добавить</button></form><div id="questionList" class="question-list"><div class="mini-empty">Ваши вопросы появятся здесь.</div></div><div class="suggested-questions"><b>Можно спросить:</b><button data-question="Какая подготовка нужна перед моей процедурой?">Какая подготовка нужна?</button><button data-question="Какие побочные эффекты возможны именно в моём случае?">Какие реакции возможны?</button><button data-question="Когда и как сообщать о новых симптомах?">Когда сообщать о симптомах?</button><button data-question="К кому обращаться, если возникнет новая жалоба?">К кому обращаться?</button></div><button class="btn btn-outline btn-small full-width" id="suggestQuestionsFromDiary">＋ Подсказать вопросы по моим записям</button></div>
+        </div>
+        <article class="card summary-preview"><div class="summary-preview-icon">✨</div><div><h3>Сводка для разговора</h3><p>Соберём ваши вопросы, отметки о подготовке и последние записи дневника. Это заметки пациента, не медицинское заключение.</p></div><div class="summary-preview-actions"><button class="btn btn-soft-purple" id="makeDoctorSummary">Посмотреть сводку</button><button class="btn btn-outline" id="printDoctorSummary">Распечатать</button></div></article>
+        <div class="doctor-source-note">НМИЦ рекомендует заранее подготовить информацию об истории болезни, сопутствующих заболеваниях, принимаемых лекарствах, весе и особенностях питания. <a href="https://new.nmicr.ru/pacientam/rekomendacii/luchevaja-terapija/" target="_blank" rel="noreferrer">Читать первоисточник ↗</a></div>
+      </section>
+
+      <!-- SUPPORT CIRCLE -->
+      <section class="page" id="page-support">
+        <div class="page-intro support-page-intro"><div><div class="eyebrow">НЕ НУЖНО СПРАВЛЯТЬСЯ В ОДИНОЧКУ</div><h1>Круг поддержки <span class="heading-spark">✦</span></h1><p>Соберите рядом тех, кому можно написать, позвонить или доверить небольшую просьбу. Контакты хранятся только в этом браузере.</p></div><span class="pill pill-mint">ВАШИ ЛЮДИ</span></div>
+        <div class="support-hero">
+          <div class="support-hero-copy"><span class="support-hero-label">МАЛЕНЬКАЯ СЕТЬ БОЛЬШОЙ ЗАБОТЫ</span><h2>Просить о помощи — тоже сила.</h2><p>Необязательно объяснять всё сразу. Иногда достаточно заранее знать, кому можно написать, попросить подвезти или просто побыть на связи.</p><button class="btn btn-white" id="supportMessageShortcut">Подготовить сообщение близкому ↗</button></div>
+          <div class="support-hero-art" aria-hidden="true"><span class="support-bubble bubble-a">♡</span><span class="support-bubble bubble-b">✦</span><span class="support-bubble bubble-c">☀</span><div class="support-orbit"></div><div class="support-heart">♥</div></div>
+        </div>
+        <div class="support-layout">
+          <div class="card support-form-card">
+            <div class="form-card-heading"><div class="large-icon purple-icon">＋</div><div><h2>Добавить человека</h2><p>Начните с тех, кому вы доверяете.</p></div></div>
+            <form id="supportContactForm" class="support-contact-form">
+              <div class="field-group"><label for="supportName">Имя или как вы его называете</label><input id="supportName" type="text" maxlength="60" required placeholder="Например: Анна"/></div>
+              <div class="support-form-row"><div class="field-group"><label for="supportRole">Кто это для вас?</label><select id="supportRole"><option>Родственник</option><option>Друг / подруга</option><option>Партнёр</option><option>Человек, который помогает с поездками</option><option>Другое</option></select></div><div class="field-group"><label for="supportPhone">Телефон <span class="optional">необязательно</span></label><input id="supportPhone" type="tel" maxlength="30" placeholder="+7 …"/></div></div>
+              <div class="field-group"><label for="supportNote">Чем может помочь? <span class="optional">необязательно</span></label><input id="supportNote" type="text" maxlength="120" placeholder="Например: отвезти на приём, поговорить"/></div>
+              <button type="submit" class="btn btn-primary">＋ Сохранить контакт</button>
+            </form>
+            <div class="support-privacy-note"><span>🔒</span> Контакты остаются в локальном хранилище браузера. Не добавляйте людей без их согласия.</div>
+          </div>
+          <div class="card support-contacts-card"><div class="history-title"><div><span class="eyebrow">ВАШИ ЛЮДИ</span><h3>К кому можно обратиться</h3></div><span class="history-count" id="supportContactCount">0</span></div><div id="supportContactsList" class="support-contacts-list"><div class="empty-state"><div>♡</div><b>Круг пока пуст</b><p>Добавьте человека, которому можно довериться или попросить о небольшой помощи.</p></div></div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">ПРОСЬБА БЕЗ ЛИШНИХ СЛОВ</div><h2>Подготовить сообщение</h2></div></div>
+        <div class="card support-message-card">
+          <div class="support-message-intro"><span class="support-message-icon">✉</span><div><h3>Иногда трудно сформулировать просьбу</h3><p>Выберите ситуацию — приложение предложит нейтральный текст, который можно изменить под себя.</p></div></div>
+          <div class="support-message-controls">
+            <div class="field-group">
+              <label for="supportRecipient">Кому отправить</label>
+              <select id="supportRecipient" aria-describedby="supportSmsHint"></select>
+            </div>
+            <div class="field-group"><label for="supportMessageType">Что вам сейчас нужно?</label><select id="supportMessageType"><option value="company">Побыть на связи</option><option value="transport">Помочь добраться до клиники</option><option value="daily">Помочь с бытовыми делами</option><option value="listen">Выслушать без советов</option><option value="custom">Другая просьба</option></select></div>
+            <div class="field-group"><label for="supportMessageText">Текст сообщения</label><textarea id="supportMessageText" rows="4" maxlength="1600"></textarea></div>
+            <div class="support-message-actions">
+              <a class="btn btn-primary" id="sendSupportSms" role="link" aria-disabled="true" aria-describedby="supportSmsHint">Открыть SMS</a>
+              <button class="btn btn-outline" id="copySupportMessage" type="button">Скопировать сообщение</button>
+              <button class="btn btn-outline" id="refreshSupportMessage" type="button">Восстановить шаблон</button>
+            </div>
+            <p class="field-hint" id="supportSmsHint" role="status"></p>
+          </div>
+        </div>
+        <div class="support-bottom-grid">
+          <article class="card support-boundaries-card"><span class="feature-kicker">ВАЖНО ПОМНИТЬ</span><h3>Вы сами выбираете, чем делиться</h3><p>Можно попросить о конкретной помощи, обозначить границы или сказать, что сейчас не хочется обсуждать лечение. Поддержка не должна превращаться в давление.</p><button class="feature-link" id="supportBoundaryCopy">Скопировать фразу о границах ↗</button></article>
+          <article class="card support-safety-card"><span class="feature-kicker">МЕДИЦИНСКИЕ ВОПРОСЫ</span><h3>Для медицинской помощи — медицинская команда</h3><p>Близкие могут поддержать вас эмоционально и практически, но не должны заменять лечащего специалиста. При новой или резко изменившейся жалобе обратитесь к медицинскому персоналу.</p><button class="feature-link" data-go="assistant">Открыть помощника ЛУЧ ↗</button></article>
+        </div>
+      </section>
+
+      <!-- LIBRARY -->
+      <section class="page" id="page-library">
+        <div class="page-intro"><div><div class="eyebrow">ПОНЯТНО О ВАЖНОМ</div><h1>Библиотека знаний <span class="heading-spark">✦</span></h1><p>О лечении и наблюдении — по материалам НМИЦ радиологии и NCI. В разделе «Поддержка» есть статьи Vera о том, как говорить о том, что вас беспокоит.</p></div><div class="library-book-art" aria-hidden="true">📖</div></div>
+        <div class="library-search"><span>⌕</span><input id="librarySearch" type="search" placeholder="Найти тему: топометрия, кожа, усталость…"/><kbd>поиск</kbd></div>
+        <div class="library-filters" id="libraryFilters"><button class="filter-chip active" data-filter="Все">Все темы</button><button class="filter-chip" data-filter="Основы">Основы</button><button class="filter-chip" data-filter="Подготовка">Подготовка</button><button class="filter-chip" data-filter="Лечение">Лечение</button><button class="filter-chip" data-filter="Побочные эффекты">Побочные эффекты</button><button class="filter-chip" data-filter="Поддержка">Поддержка</button><button class="filter-chip" data-filter="Восстановление">Восстановление</button><button class="filter-chip" data-filter="Избранное">★ Избранное</button></div>
+        <div class="knowledge-grid" id="knowledgeGrid"></div>
+        <article class="source-footer-card"><div class="source-seal">✓</div><div><span class="eyebrow">ПЕРВОИСТОЧНИК</span><h3>Рекомендации пациентам для проведения лучевой терапии</h3><p>ФГБУ «НМИЦ радиологии» Минздрава России. Под редакцией академика РАН А.Д. Каприна. Информация пересказана в ознакомительных целях.</p><a href="https://new.nmicr.ru/pacientam/rekomendacii/luchevaja-terapija/" target="_blank" rel="noreferrer">Читать первоисточник ↗</a></div></article>
+        <article class="atom-context"><div class="atom-icon">⚙</div><div><b>Отраслевой контекст: АТОМСЕРВИС</b><p>Компания описывает обслуживание медицинской техники, включая оборудование для лучевой терапии. Это технический контекст, а не источник рекомендаций пациентам и не подтверждение партнёрства с проектом.</p><a href="https://atomserv.ru/" target="_blank" rel="noreferrer">Сайт АТОМСЕРВИС ↗</a></div></article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><div class="eyebrow">ВАШЕ ПРОСТРАНСТВО</div><h1>Настройки <span class="heading-spark">✦</span></h1><p>Настройте приложение под себя. В этом прототипе профиль и заметки хранятся локально в браузере.</p></div><span class="pill pill-mint">ЛОКАЛЬНЫЙ ПРОФИЛЬ</span></div>
+        <div class="settings-layout">
+          <div class="card settings-card"><div class="form-card-heading"><div class="large-icon green-icon">☺</div><div><h2>Ваш профиль</h2><p>Используйте вымышленные данные в конкурсной демонстрации.</p></div></div><form id="profileForm" class="settings-form"><div class="field-group"><label for="profileName">Как к вам обращаться</label><input id="profileName" type="text" maxlength="40" value="Мария"/></div><div class="field-group"><label for="profileStage">Текущий этап</label><select id="profileStage"><option value="preparation">Подготовка к лечению</option><option value="treatment">Прохождение лечения</option><option value="recovery">Восстановление после лечения</option></select></div><div class="field-group"><label for="profileClinic">Название клиники <span class="optional">необязательно</span></label><input id="profileClinic" type="text" placeholder="Например: моя клиника" maxlength="100"/></div><div class="field-group"><label for="profileClinicPhone">Телефон клиники <span class="optional">только проверенный вами номер</span></label><input id="profileClinicPhone" type="tel" placeholder="+7 …" maxlength="30"/><small class="field-hint">Кнопка звонка появится рядом с контактами. Приложение не проверяет достоверность номера.</small></div><button class="btn btn-primary" type="submit">Сохранить профиль</button></form></div>
+          <div class="card settings-card"><div class="form-card-heading"><div class="large-icon purple-icon">✧</div><div><h2>Подключение ИИ</h2><p>Статус модели и локальной базы знаний.</p></div></div><div class="ai-connection-box" id="settingsAiStatus"><span class="status-pulse"></span><div><b>Проверяем сервер…</b><small>Подключение к /api/health</small></div></div><div class="settings-note"><b>Как включить генеративный ИИ?</b><p>На сервере проекта задайте AI_BASE_URL, AI_API_KEY и AI_MODEL в файле .env, затем перезапустите приложение. Можно использовать совместимый API или локальную модель Ollama. Без ключа поиск по базе знаний продолжает работать.</p></div><div class="settings-actions"><button class="btn btn-soft-purple" id="refreshAiStatus">Проверить подключение</button></div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">УДОБСТВО</div><h2>Подстройте приложение под себя</h2></div></div>
+        <div class="card preference-card">
+          <label class="preference-row"><span><b>Тема для слабовидящих</b><small>Крупный шрифт, контрастные цвета и заметная рамка при навигации с клавиатуры</small></span><input type="checkbox" id="prefLowVision"/></label>
+          <label class="preference-row"><span><b>Крупный текст</b><small>Больше размер шрифта и расстояния между строками</small></span><input type="checkbox" id="prefLargeText"/></label>
+          <label class="preference-row"><span><b>Спокойный интерфейс</b><small>Убирает часть декоративных элементов и анимаций</small></span><input type="checkbox" id="prefSimpleMode"/></label>
+          <label class="preference-row"><span><b>Высокая контрастность</b><small>Более выраженные границы и цвет текста</small></span><input type="checkbox" id="prefHighContrast"/></label>
+          <label class="preference-row"><span><b>Озвучивать ответы</b><small>Читать ответы ЛУЧ вслух, если браузер поддерживает эту функцию</small></span><input type="checkbox" id="prefReadAloud"/></label>
+        </div>
+        <div class="settings-actions data-actions"><button class="btn btn-soft-purple" id="loadDemoScenario">✦ Заполнить пример для демонстрации</button><button class="btn btn-outline" id="exportAllData">⇩ Скачать резервную копию данных</button><button class="btn btn-outline" id="clearLocalData">Очистить все данные на этом устройстве</button></div><p class="field-hint demo-data-hint">Демонстрационный набор создаёт только вымышленные события и заметки, чтобы показать работу календаря, дневника и подготовки к врачу. Это не реальные медицинские данные.</p>
+        <div class="card legal-card"><div class="legal-icon">🛡️</div><div><h3>Медицинская безопасность и конфиденциальность</h3><p>ЛУЧ — демонстрационный информационный прототип. Он не ставит диагноз, не назначает лечение, не определяет индивидуальный риск, не меняет план сеансов и не заменяет врача. Все профили и записи в демонстрации должны быть вымышленными. Не вводите реальные персональные или медицинские данные. Чат передаётся выбранному провайдеру ИИ, если модель подключена. Перед реальным применением необходимы клиническая проверка, правовая оценка, защита данных и согласование процесса связи с медицинской командой.</p></div></div>
+      </section>
+
+      <footer class="app-footer"><span>✦ ЛУЧ</span><span>Понятная информация и поддержка · Решения — вместе с врачом</span><span><a href="https://new.nmicr.ru/pacientam/rekomendacii/luchevaja-terapija/" target="_blank" rel="noreferrer">Источник НМИЦ ↗</a></span></footer>
+    </main>
+  </div>
+
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><div id="modalContent"></div></dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="mobile-scrim" id="mobileScrim"></div>
+  <script src="/static/app.js?v=1.9.0-crisis"></script>
+</body>
+</html>

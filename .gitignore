@@ -1,0 +1,12 @@
+.env*
+*.key
+*.pem
+*.log
+*.db
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.luch-runtime/
+*.zip
+password.txt
