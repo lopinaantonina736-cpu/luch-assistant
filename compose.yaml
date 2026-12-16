@@ -30,8 +30,8 @@ services:
       AI_PROVIDER: ollama
       AI_BASE_URL: http://ollama:11434/v1
       AI_MODEL: qwen3.5:9b
-      AI_CHAT_TIMEOUT: "45"
-      AI_TIMEOUT: "45"
+      AI_CHAT_TIMEOUT: "145"
+      AI_TIMEOUT: "140"
       AI_ENABLE_RERANK: "false"
       AI_ENABLE_SECOND_PASS: "false"
       AI_ENABLE_EVIDENCE_MAP: "false"

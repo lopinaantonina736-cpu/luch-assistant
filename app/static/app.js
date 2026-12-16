@@ -1076,7 +1076,7 @@
     appendMessage({ role: 'user', content: text }, true);
     showTyping();
     const request = new AbortController();
-    const timer = window.setTimeout(() => request.abort(), 65000);
+    const timer = window.setTimeout(() => request.abort(), 165000);
     try {
       const response = await fetch('/api/chat', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },

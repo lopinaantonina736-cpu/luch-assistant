@@ -1,0 +1,13 @@
+{
+  "name": "Luch - Qwen 3.5 9B",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [8002],
+  "portsAttributes": {
+    "8002": {"label": "Luch", "onAutoForward": "notify", "protocol": "http"}
+  },
+  "otherPortsAttributes": {"onAutoForward": "ignore"},
+  "postStartCommand": "docker compose up -d --build"
+}
