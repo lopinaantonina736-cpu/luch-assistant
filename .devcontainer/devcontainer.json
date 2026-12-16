@@ -1,8 +1,8 @@
 {
   "name": "Luch - Qwen 3.5 9B",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "image": "mcr.microsoft.com/devcontainers/base:1-ubuntu-24.04",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {"moby": false}
   },
   "forwardPorts": [8002],
   "portsAttributes": {
