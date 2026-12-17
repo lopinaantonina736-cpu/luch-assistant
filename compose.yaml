@@ -37,6 +37,7 @@ services:
       AI_ENABLE_EVIDENCE_MAP: "false"
       AI_ENABLE_REVIEW: "false"
       WEB_SEARCH_ENABLED: "true"
+      GENERAL_WEB_SEARCH_ENABLED: "true"
       OPEN_MEDICAL_SEARCH_ENABLED: "true"
     depends_on:
       download:
