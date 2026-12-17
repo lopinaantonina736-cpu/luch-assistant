@@ -1760,6 +1760,8 @@ async def chat(payload: ChatRequest):
     if not medical_question and general_search and not sources:
         return {"answer": "Не удалось подтвердить актуальные сведения через поиск. Попробуйте уточнить запрос или повторить его позже.",
                 "sources": [], "mode": "fallback", "safety": "normal"}
+    if general_search and not medical_question:
+        deadline = min(deadline, asyncio.get_running_loop().time() + 40)
     generated, model_used, reviewed = await _answer_in_time(
         payload, message, plan["intent"], sources, deadline, evidence_map=research.get("evidence_map"),
         research_report=research.get("native_research_report", ""),
