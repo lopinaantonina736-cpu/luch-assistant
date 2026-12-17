@@ -38,6 +38,7 @@ AI_RESEARCH_MODEL = os.getenv("AI_RESEARCH_MODEL", "deepseek-flash").strip()
 AI_PROVIDER = os.getenv("AI_PROVIDER", "openai-compatible").strip().lower()
 AI_TIMEOUT = float(os.getenv("AI_TIMEOUT", "70"))
 AI_CHAT_TIMEOUT = max(10, min(150, float(os.getenv("AI_CHAT_TIMEOUT", "45"))))
+OLLAMA_MAX_OUTPUT = max(128, min(1100, int(os.getenv("OLLAMA_MAX_OUTPUT", "1100"))))
 PUBLIC_SEARCH_TIMEOUT = max(1, min(10, float(os.getenv("PUBLIC_SEARCH_TIMEOUT", "5"))))
 AI_WEB_TIMEOUT = float(os.getenv("AI_WEB_TIMEOUT", "180"))
 AI_REASONING_EFFORT = os.getenv("AI_REASONING_EFFORT", "max").strip().lower()
@@ -163,7 +164,7 @@ async def _call_model(
         async with httpx.AsyncClient(timeout=httpx.Timeout(AI_TIMEOUT, connect=2)) as client:
             response = await client.post(f"{AI_BASE_URL.removesuffix('/v1')}/api/chat", headers=headers, json={
                 "model": selected_model, "messages": messages, "stream": False, "think": False,
-                "options": {"temperature": temperature, "num_predict": min(max_tokens, 1100), "num_ctx": 6144},
+                "options": {"temperature": temperature, "num_predict": min(max_tokens, OLLAMA_MAX_OUTPUT), "num_ctx": 6144},
                 **({"format": "json"} if json_mode else {}),
             })
             response.raise_for_status()
@@ -1677,6 +1678,17 @@ async def chat(payload: ChatRequest):
     message = payload.message.strip()
     if not message:
         raise HTTPException(status_code=422, detail="Сообщение не должно быть пустым")
+    calculation = re.fullmatch(r"([+-]?[0-9]{1,9})\s*([+\-−*×])\s*([+-]?[0-9]{1,9})\s*[?=]?", message)
+    if calculation:
+        left, operator, right = calculation.groups()
+        a, b = int(left), int(right)
+        if operator == "+":
+            answer = a + b
+        elif operator in {"-", "−"}:
+            answer = a - b
+        else:
+            answer = a * b
+        return {"answer": f"{a} {operator} {b} = {answer}", "sources": [], "mode": "calculator", "safety": "normal"}
     deadline = asyncio.get_running_loop().time() + AI_CHAT_TIMEOUT
 
     safety = assess_message(message)

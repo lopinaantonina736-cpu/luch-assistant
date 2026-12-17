@@ -1,5 +1,5 @@
 {
-  "name": "Luch - Qwen 3.5 9B",
+  "name": "Luch - Qwen 3.5",
   "image": "mcr.microsoft.com/devcontainers/base:1-ubuntu-24.04",
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {"moby": false}
@@ -9,5 +9,5 @@
     "8002": {"label": "Luch", "onAutoForward": "notify", "protocol": "http"}
   },
   "otherPortsAttributes": {"onAutoForward": "ignore"},
-  "postStartCommand": "docker compose up -d --build"
+  "postStartCommand": "LUCH_OLLAMA_MODEL=qwen3.5:2b LUCH_CHAT_TIMEOUT=55 LUCH_MAX_OUTPUT=380 docker compose up -d --build"
 }

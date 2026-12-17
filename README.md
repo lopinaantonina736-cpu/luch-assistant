@@ -35,6 +35,6 @@ docker compose -f compose.yaml -f compose.gpu.yaml up -d --build
 
 Среда запускает Docker Compose при старте. Дождитесь загрузки модели, затем на вкладке Ports откройте 8002. Оставьте видимость Private. На телефоне войдите в тот же аккаунт GitHub. Если приложение не открылось, проверьте `docker compose ps -a` и `docker compose logs --tail=20 download luch`.
 
-Чтобы обновить уже созданную среду на ветке `main`, выполните в её терминале `git pull --ff-only origin main` и `docker compose up -d --build`.
+Чтобы обновить уже созданную среду на ветке `main`, выполните в её терминале `git pull --ff-only origin main` и `LUCH_OLLAMA_MODEL=qwen3.5:2b LUCH_CHAT_TIMEOUT=55 LUCH_MAX_OUTPUT=380 docker compose up -d --build`. Для Codespaces выбрана меньшая модель, чтобы сократить время ответа на процессоре.
 
 Это тестовый запуск. На CPU ответы медленнее, чем на GPU. После простоя среда останавливается, запустить её снова можно на [странице Codespaces](https://github.com/codespaces). Удалите неиспользуемую среду, если не хотите расходовать квоту хранения.

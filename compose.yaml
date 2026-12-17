@@ -17,7 +17,7 @@ services:
     image: ollama/ollama:latest
     environment:
       OLLAMA_HOST: "http://ollama:11434"
-    command: ["pull", "qwen3.5:9b"]
+    command: ["pull", "${LUCH_OLLAMA_MODEL:-qwen3.5:9b}"]
     depends_on:
       ollama:
         condition: service_healthy
@@ -29,9 +29,10 @@ services:
     environment:
       AI_PROVIDER: ollama
       AI_BASE_URL: http://ollama:11434/v1
-      AI_MODEL: qwen3.5:9b
-      AI_CHAT_TIMEOUT: "145"
-      AI_TIMEOUT: "140"
+      AI_MODEL: ${LUCH_OLLAMA_MODEL:-qwen3.5:9b}
+      AI_CHAT_TIMEOUT: "${LUCH_CHAT_TIMEOUT:-145}"
+      AI_TIMEOUT: "${LUCH_CHAT_TIMEOUT:-145}"
+      OLLAMA_MAX_OUTPUT: "${LUCH_MAX_OUTPUT:-1100}"
       AI_ENABLE_RERANK: "false"
       AI_ENABLE_SECOND_PASS: "false"
       AI_ENABLE_EVIDENCE_MAP: "false"
