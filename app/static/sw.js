@@ -1,5 +1,5 @@
-const CACHE_NAME = 'luch-shell-v19-crisis';
-const SHELL = ['/', '/static/styles.css?v=1.9.0-botanical', '/static/app.js?v=1.9.0-crisis',
+const CACHE_NAME = 'luch-shell-v19-diary2';
+const SHELL = ['/', '/static/styles.css?v=1.9.0-botanical-diary2', '/static/app.js?v=1.9.0-diary1', '/static/diary-leaf.svg',
   '/static/manifest.webmanifest', '/static/lotus-pond.webp',
   '/static/botanical-corner.svg', '/static/botanical-side.svg'];
 self.addEventListener('install', event => {

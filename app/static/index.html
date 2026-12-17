@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,600;1,7..72,500&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
   <title>ЛУЧ — рядом на каждом этапе</title>
-  <link rel="stylesheet" href="/static/styles.css?v=1.9.0-botanical" />
+  <link rel="stylesheet" href="/static/styles.css?v=1.9.0-botanical-diary2" />
 </head>
 <body>
   <div class="app-shell">
@@ -240,6 +240,21 @@
       <!-- DIARY -->
       <section class="page" id="page-diary">
         <div class="page-intro"><div><div class="eyebrow">ВНИМАНИЕ К СЕБЕ</div><h1>Самочувствие <span class="heading-spark">✦</span></h1><p>Запишите то, что замечаете. Эти наблюдения помогут вам точнее рассказать о своём состоянии специалисту.</p></div><span class="pill pill-mint">ВАШИ ЗАМЕТКИ</span></div>
+        <section class="card diary-calendar" aria-labelledby="diaryCalendarHeading">
+          <div class="diary-calendar-header">
+            <div><h2 id="diaryCalendarHeading">Дневник в листиках</h2><p>Один листик на день. Выберите день, чтобы открыть запись.</p></div>
+            <div class="diary-week-controls">
+              <button type="button" class="btn" data-diary-week="-1" aria-label="Предыдущая неделя">‹</button>
+              <span id="diaryWeekLabel" aria-live="polite"></span>
+              <button type="button" class="btn" data-diary-week="1" aria-label="Следующая неделя">›</button>
+            </div>
+          </div>
+          <div id="diaryWeekDays" class="diary-week-days" role="group" aria-label="Дни недели"></div>
+          <div class="diary-calendar-footer">
+            <strong id="diaryDayStatus" aria-live="polite"></strong>
+            <button type="button" class="btn" id="openDiaryDay">Добавить запись</button>
+          </div>
+        </section>
         <div class="diary-layout">
           <div class="card diary-form-card">
             <div class="form-card-heading"><div class="large-icon green-icon">♡</div><div><h2>Как прошёл день?</h2><p>Заполните только то, чем хочется поделиться.</p></div></div>
@@ -357,6 +372,6 @@
   <dialog class="modal" id="modal" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><div id="modalContent"></div></dialog>
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
   <div class="mobile-scrim" id="mobileScrim"></div>
-  <script src="/static/app.js?v=1.9.0-crisis"></script>
+  <script src="/static/app.js?v=1.9.0-diary1"></script>
 </body>
 </html>

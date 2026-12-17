@@ -503,7 +503,50 @@
     input.addEventListener('input', draw); draw(); input.focus();
   }
 
+  let diarySelectedDay = todayISO();
+  const diaryWeekday = new Intl.DateTimeFormat('ru-RU', { weekday: 'short' });
+  const diaryWeekRange = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  function renderDiaryWeek(focusSelected = false) {
+    const monday = new Date(`${diarySelectedDay}T12:00:00`);
+    monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+    const days = Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(monday);
+      date.setDate(monday.getDate() + index);
+      return date;
+    });
+    $('#diaryWeekLabel').textContent = diaryWeekRange.formatRange(days[0], days[6]);
+    const loggedDates = new Set(state.diary.map(item => item.date));
+    const grid = $('#diaryWeekDays');
+    grid.innerHTML = days.map((date, index) => {
+      const day = todayISO(date);
+      const recorded = loggedDates.has(day);
+      return `<button type="button" class="diary-day${recorded ? ' has-entry' : ''}" data-diary-day="${day}" aria-pressed="${day === diarySelectedDay}" aria-label="${formatDate(day)} · ${recorded ? 'Есть запись' : 'Нет записи'}"><span>${diaryWeekday.format(date)} <b>${date.getDate()}</b></span><img src="/static/diary-leaf.svg" alt="" class="${index % 2 ? 'leaf-mirrored' : ''}" /></button>`;
+    }).join('');
+    const recorded = loggedDates.has(diarySelectedDay);
+    $('#diaryDayStatus').textContent = `${formatDate(diarySelectedDay)} · ${recorded ? 'Есть запись' : 'Нет записи'}`;
+    $('#openDiaryDay').textContent = recorded ? 'Открыть запись' : 'Добавить запись';
+    if (focusSelected) $('[aria-pressed="true"]', grid)?.focus({ preventScroll: true });
+  }
+
+  function openDiaryDay() {
+    const entry = state.diary.find(item => item.date === diarySelectedDay);
+    $('#diaryDate').value = diarySelectedDay;
+    $('#diaryNote').value = entry?.note || '';
+    selectedSymptoms.clear();
+    for (const symptom of entry?.symptoms || []) selectedSymptoms.add(symptom);
+    renderSymptoms();
+    for (const [field, value] of [['pain', entry?.pain ?? 0], ['fatigue', entry?.fatigue ?? 3], ['sleep', entry?.sleep ?? 8]]) {
+      const input = $(`#${field}Range`);
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+    }
+    setMood(entry?.mood || 'Спокойно');
+    $('#diaryDate').focus();
+  }
+
   function renderDiaryHistory() {
+    renderDiaryWeek();
     $('#diaryCount').textContent = state.diary.length;
     const wrap = $('#diaryHistory');
     const entries = [...state.diary].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
@@ -1254,6 +1297,24 @@
     $('#supportMessageText').addEventListener('input', updateSupportSms);
     $('#changeStageButton').addEventListener('click', changeStageModal);
     $('#diaryDate').value = todayISO();
+    $('#diaryWeekDays').addEventListener('click', event => {
+      const button = event.target.closest('[data-diary-day]');
+      if (!button) return;
+      diarySelectedDay = button.dataset.diaryDay;
+      renderDiaryWeek(true);
+    });
+    $$('[data-diary-week]').forEach(button => button.addEventListener('click', () => {
+      const date = new Date(`${diarySelectedDay}T12:00:00`);
+      date.setDate(date.getDate() + Number(button.dataset.diaryWeek) * 7);
+      diarySelectedDay = todayISO(date);
+      renderDiaryWeek();
+    }));
+    $('#openDiaryDay').addEventListener('click', openDiaryDay);
+    $('#diaryDate').addEventListener('change', event => {
+      if (!event.target.value) return;
+      diarySelectedDay = event.target.value;
+      renderDiaryWeek();
+    });
     $('#painRange').addEventListener('input', () => $('#painValue').textContent = $('#painRange').value);
     $('#fatigueRange').addEventListener('input', () => $('#fatigueValue').textContent = $('#fatigueRange').value);
     $('#sleepRange').addEventListener('input', () => $('#sleepValue').textContent = `${$('#sleepRange').value} ч`);
@@ -1273,6 +1334,7 @@
       event.preventDefault();
       const entry = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), date: $('#diaryDate').value, pain: Number($('#painRange').value), fatigue: Number($('#fatigueRange').value), sleep: Number($('#sleepRange').value), mood: selectedMood, symptoms: [...selectedSymptoms], note: $('#diaryNote').value.trim() };
       if (!entry.date) { toast('Укажите дату записи.'); return; }
+      diarySelectedDay = entry.date;
       const sameDayIndex = state.diary.findIndex(item => item.date === entry.date);
       if (sameDayIndex >= 0) state.diary[sameDayIndex] = entry; else state.diary.push(entry);
       persist(); renderDiaryHistory();
